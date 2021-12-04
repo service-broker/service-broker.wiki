@@ -23,7 +23,7 @@ A service provider advertises its services by sending an empty-payload message t
 }
 ```
 
-> For a particular service, the broker MUST always pick the provider with the highest priority. If two providers specify the same priority, one will be randomly chosen.
+> For a particular service, the broker MUST always pick the provider with the highest priority. If two or more providers specify the same priority, exactly one MUST be chosen in a fashion that evenly distributes the load.  The broker MAY pick providers randomly or in a round-robin fashion.
 
 > A provider can indicate it supports ANY capabilities by omitting the `capabilities` field. 
 
@@ -92,7 +92,7 @@ Content-Type: <MIME-OF-PAYLOAD>
 <PAYLOAD>
 ```
 
-The broker MUST convert the HTTP request to WebSocket and deliver it to a qualified service provider, using the selection criteria prescribed earlier in the specification.  Upon receiving a response from the provider, it MUST generate a corresponding HTTP response to the client in this format:
+The broker MUST convert the HTTP request to WebSocket and deliver it to a qualified service provider, using the selection criteria described earlier in the specification.  Upon receiving a response from the provider, it MUST generate a corresponding HTTP response to the client in this format:
 ```
 200 OK HTTP/1.1
 x-service-response-header: <JSON-OBJECT>
