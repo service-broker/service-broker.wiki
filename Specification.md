@@ -80,26 +80,7 @@ When the broker fails to deliver a message for any reason, if the message contai
 ```
 
 ### PUB/SUB
-A subscriber indicates the set of topics it's interested in by sending the following message to the broker:
-```javascript
-{
-    type: "SbSubscribeRequest",
-    topics: [
-        { name: "topic-1" },
-        { name: "topic-2", capabilities: [...] }
-    ]
-}
-```
-
-A publisher publishes to a topic by sending the following message:
-```javascript
-{
-    type: "SbPublishRequest",
-    topic: { name: "topic-2", capabilities: [...] }
-}
-```
-
-Capabilities matching MAY be supported in the same manner as specified above for service provider selection.
+When the service's name begins with the character `#`, rather than choosing randomly from the list of qualified providers having the same priority, the broker MUST broadcast the client's message to all of them.
 
 ### HTTP Adapter
 The broker MAY accept service requests via HTTP, possibly on the same port it listens for WebSocket messages.  The HTTP request MUST have the following format:
