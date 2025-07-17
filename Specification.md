@@ -91,7 +91,7 @@ A subscriber indicates the set of topics it's interested in by sending the follo
 }
 ```
 
-A publisher publishes to a topic by sending the following message, including the content in the message payload:
+A publisher publishes to a topic by sending the following message:
 ```javascript
 {
     type: "SbPublishRequest",
