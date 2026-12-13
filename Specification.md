@@ -79,6 +79,8 @@ When the broker fails to deliver a message for any reason, if the message contai
 }
 ```
 
+> If a message explicitly identifies itself as a `ServiceResponse`, the broker MUST NOT generate a delivery failure notification for that message.
+
 ### PUB/SUB
 When the service's name begins with the character `#`, rather than choosing randomly from the list of qualified providers having the same priority, the broker MUST broadcast the client's message to all of them.
 
